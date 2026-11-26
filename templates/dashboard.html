@@ -1,0 +1,82 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панели Admin</title>
+    <link rel="stylesheet" href="{% static 'home.css' %}">
+</head>
+<body>
+
+<main class="page dashboard-page">
+    <div class="card wide-card">
+
+        <p class="eyebrow">ПАНЕЛИ МАХСУСИ МАЪМУР</p>
+
+        <h1>Меҳмонони <em>тӯй</em></h1>
+
+        <div class="stats">
+            <div>
+                <b>{{ total }}</b>
+                <small>Ҳамагӣ</small>
+            </div>
+
+            <div>
+                <b>{{ yes_count }}</b>
+                <small>Меоянд</small>
+            </div>
+
+            <div>
+                <b>{{ no_count }}</b>
+                <small>Намеоянд</small>
+            </div>
+
+            <div>
+                <b>{{ waiting_count }}</b>
+                <small>Бе ҷавоб</small>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ном</th>
+                        <th>Телефон</th>
+                        <th>Ҷавоб</th>
+                        <th>Сабтином</th>
+                        <th>Вақти ҷавоб</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for guest in guests %}
+                    <tr>
+                        <td>{{ guest.first_name }} {{ guest.last_name }}</td>
+                        <td>{{ guest.phone }}</td>
+                        <td>{{ guest.get_rsvp_display }}</td>
+                        <td>{{ guest.created_at|date:"d.m.Y H:i" }}</td>
+                        <td>
+                            {% if guest.responded_at %}
+                                {{ guest.responded_at|date:"d.m.Y H:i" }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5">Ҳоло меҳмон нест.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</main>
+
+</body>
+</html>

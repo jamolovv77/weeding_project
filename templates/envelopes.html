@@ -1,0 +1,56 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Паёмҳои махсус</title>
+    <link rel="stylesheet" href="{% static 'home.css' %}">
+</head>
+<body>
+
+<main class="page">
+    <div class="card wide-card">
+
+        <p class="eyebrow">БАРОИ {{ guest.first_name|upper }}</p>
+
+        <h1>Се паёми <em>махсус</em></h1>
+
+        <p class="intro">
+            Лутфан, ҳар як лифофаро кушоед.
+        </p>
+
+        <div class="envelope-grid">
+
+            <div class="envelope" data-message="Ҳузури шумо барои мо беҳтарин туҳфа аст.">
+                <span>💌</span>
+                <b>Паёми аввал</b>
+            </div>
+
+            <div class="envelope" data-message="Бигзор зиндагӣ ҳамеша пур аз муҳаббат ва хушбахтӣ бошад.">
+                <span>💝</span>
+                <b>Паёми дуюм</b>
+            </div>
+
+            <div class="envelope" data-message="Бо меҳру муҳаббат шуморо дар ҷашни худ интизорем!">
+                <span>💌</span>
+                <b>Паёми сеюм</b>
+            </div>
+
+        </div>
+
+        <div id="envelope-message" class="envelope-message">
+            Лифофаро интихоб кунед 💗
+        </div>
+
+        <a href="{% url 'information' %}" class="main-button">
+            Маълумоти тӯй ➜
+        </a>
+
+    </div>
+</main>
+
+<script src="{% static 'script.js' %}"></script>
+</body>
+</html>

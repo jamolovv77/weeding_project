@@ -1,0 +1,47 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ҷавоби даъват</title>
+    <link rel="stylesheet" href="{% static 'home.css' %}">
+</head>
+<body>
+
+<main class="page">
+    <div class="card">
+
+        <div class="ring">💗</div>
+
+        <p class="eyebrow">АЗИЗ ВА АМИНА</p>
+
+        <h1>Шумо <em>меоед?</em></h1>
+
+        <p class="intro">
+            {{ guest.first_name }} {{ guest.last_name }},
+            лутфан ҷавоби худро интихоб кунед.
+        </p>
+
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+
+        <form method="post" class="answer-form">
+                    {% csrf_token %}
+        <button type="submit" name="rsvp" value="yes" class="main-button">
+            ❤️ Бале, меоям
+        </button>
+
+        <button type="submit" name="rsvp" value="no" class="secondary-button">
+            Наметавонам биёям
+        </button>
+
+        <p class="signature">Ташаккур барои ҷавобатон!</p>
+
+    </div>
+</main>
+
+</body>
+</html>

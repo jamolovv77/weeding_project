@@ -1,0 +1,62 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Даъватномаи Азиз ва Амина</title>
+    <link rel="stylesheet" href="{% static 'home.css' %}">
+</head>
+<body>
+
+<div class="petals">
+    <span>🌸</span>
+    <span>🌹</span>
+    <span>✨</span>
+    <span>💗</span>
+</div>
+
+<main class="page">
+    <div class="card invitation-card">
+
+        <p class="eyebrow">ДАЪВАТНОМАИ МАХСУС</p>
+
+        <div class="big-ring">💍</div>
+
+        <p class="small-script">
+            Бо камоли эҳтиром шуморо даъват менамоем
+        </p>
+
+        <h1 class="couple">
+            {{ wedding.groom }}
+            <span>&</span>
+            {{ wedding.bride }}
+        </h1>
+
+        <div class="ornament">──── ♥ ────</div>
+
+        <p class="intro">
+            Меҳмони гиромӣ,
+            <strong>{{ guest.first_name }} {{ guest.last_name }}</strong>!
+        </p>
+
+        <p class="intro">
+            Мо хурсанд мешавем, ки шодии ин рӯзи фаромӯшнашавандаро
+            бо шумо тақсим кунем.
+        </p>
+
+        <div class="venue">
+            🌹 {{ wedding.venue }}
+        </div>
+
+        <a href="{% url 'envelopes' %}" class="main-button">
+            Давом додан ➜
+        </a>
+
+    </div>
+</main>
+
+<script src="{% static 'script.js' %}"></script>
+</body>
+</html>

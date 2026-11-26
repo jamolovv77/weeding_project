@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тӯйи Азиз ва Амина</title>
+    <link rel="stylesheet" href="{% static 'home.css' %}">
+</head>
+<body>
+
+<div class="petals">
+    <span>🌸</span>
+    <span>🌹</span>
+    <span>💗</span>
+    <span>✨</span>
+    <span>🌸</span>
+</div>
+
+<main class="page">
+    <div class="card">
+
+        <div class="ring">💍</div>
+
+        <p class="eyebrow">БО МУҲАББАТ ВА ЭҲТИРОМ</p>
+
+        <h1>Даъватномаи <em>тӯй</em></h1>
+
+        <div class="ornament">──── ♥ ────</div>
+
+        <h2>Азиз & Амина</h2>
+
+        <p class="intro">
+            Шумо ба ҷашни арӯсии мо даъват ҳастед.
+            Барои гирифтани даъватномаи махсус маълумоти худро ворид кунед.
+        </p>
+
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <input type="text" name="first_name"
+                   placeholder="Номи шумо" required>
+
+            <input type="text" name="last_name"
+                   placeholder="Насабатон" required>
+
+            <input type="tel" name="phone"
+                   placeholder="Рақами телефон" required>
+
+            <button type="submit" class="main-button">
+                Кушодани даъватнома ➜
+            </button>
+        </form>
+
+        <p class="signature">Бо орзуи дидор ✦</p>
+
+    </div>
+</main>
+
+<script src="{% static 'script.js' %}"></script>
+</body>
+</html>

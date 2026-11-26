@@ -1,0 +1,88 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ташаккур | Азиз ва Амина</title>
+
+    <link rel="stylesheet" href="{% static 'home.css' %}">
+</head>
+
+<body class="thank-body">
+
+    <div class="thank-background">
+        <span>✦</span>
+        <span>♡</span>
+        <span>✧</span>
+        <span>🌸</span>
+        <span>♡</span>
+        <span>✦</span>
+        <span>🌹</span>
+        <span>✧</span>
+    </div>
+
+    <main class="thank-page">
+
+        <div class="thank-card">
+
+            <div class="thank-top">✦ ✧ ✦</div>
+
+            <div class="thank-ring">💍</div>
+
+            <p class="thank-label">
+                ДАЪВАТНОМАИ МАХСУС
+            </p>
+
+            <h1>Ташаккур!</h1>
+
+            <div class="thank-line">
+                ──── ♥ ────
+            </div>
+
+            <h2>
+                {{ guest.first_name }}
+                {{ guest.last_name }}
+            </h2>
+
+            {% if guest.rsvp == 'yes' %}
+
+                <p class="thank-text">
+                    Ташаккур барои ҷавоби мусбататон!
+                    Мо хеле хурсандем, ки шумо дар рӯзи
+                    хушбахтии мо ҳамроҳамон мешавед.
+                </p>
+
+                <div class="thank-status">
+                    ❤️ Шуморо бесаброна интизорем!
+                </div>
+
+            {% else %}
+
+                <p class="thank-text">
+                    Ташаккур барои ҷавобатон.
+                    Мо шуморо бо эҳтиром ёд мекунем.
+                </p>
+
+                <div class="thank-status">
+                    💗 Бо эҳтиром, Азиз ва Амина
+                </div>
+
+            {% endif %}
+
+            <div class="thank-footer">
+                Бо муҳаббат ва эҳтиром
+            </div>
+
+            <div class="thank-bottom">
+                ✧ ✦ ✧
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

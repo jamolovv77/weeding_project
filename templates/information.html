@@ -1,0 +1,94 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Маълумоти тӯй</title>
+    <link rel="stylesheet" href="{% static 'home.css' %}">
+</head>
+<body>
+
+<main class="page">
+    <div class="card wide-card">
+
+        <p class="eyebrow">РӮЗИ ХУШБАХТИИ МО</p>
+
+        <h1>Маълумоти <em>тӯй</em></h1>
+
+        <div class="info-list">
+
+            <div class="info-item">
+                <span>💍</span>
+                <div>
+                    <small>Домод ва арӯс</small>
+                    <b>Азиз & Амина</b>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <span>📅</span>
+                <div>
+                    <small>Сана</small>
+                    <b>{{ wedding.date_text }}</b>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <span>🕰️</span>
+                <div>
+                    <small>Вақт</small>
+                    <b>{{ wedding.time_text }}</b>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <span>📍</span>
+                <div>
+                    <small>Ҷой</small>
+                    <b>{{ wedding.venue }}</b>
+                </div>
+            </div>
+
+        </div>
+
+        <h2>То рӯзи тӯй мондааст:</h2>
+
+        <div class="countdown" data-date="{{ wedding.date_iso }}">
+            <div>
+                <b id="days">00</b>
+                <small>Рӯз</small>
+            </div>
+
+            <div>
+                <b id="hours">00</b>
+                <small>Соат</small>
+            </div>
+
+            <div>
+                <b id="minutes">00</b>
+                <small>Дақиқа</small>
+            </div>
+
+            <div>
+                <b id="seconds">00</b>
+                <small>Сония</small>
+            </div>
+        </div>
+
+        <a href="https://www.google.com/maps/search/?api=1&query=Restorani+Yakkasaroy+Tajikistan"
+           target="_blank" rel="noopener" class="main-button">
+            Дидани харита 📍
+        </a>
+
+        <a href="{% url 'response' %}" class="main-button">
+            Ҷавоб додан ба даъват ➜
+        </a>
+
+    </div>
+</main>
+
+<script src="{% static 'script.js' %}"></script>
+</body>
+</html>
